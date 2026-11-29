@@ -12,7 +12,6 @@ The objective of this project is to enable students to design a login and regist
 Create a login and registration UI with proper alignment using CSS positioning techniques.
 
 **Dataset Source:** Self-Created
-
 **Required Steps:**
 
 1. Create HTML form
