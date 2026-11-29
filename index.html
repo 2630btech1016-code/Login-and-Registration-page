@@ -1,11 +1,154 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-  </head>
-  <body>
-    <h1>Login and Registration page</h1>
-  </body>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Netlify - Log in</title>
+  <script>
+    var t = localStorage.getItem("netlifyTheme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    document.documentElement.setAttribute("data-theme", t);
+  </script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <button type="button" class="theme-toggle" id="theme-toggle"></button>
+
+  <div class="container">
+
+    <div class="logo">
+      <svg class="logo-img" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" aria-label="Netlify logo">
+        <polygon class="outer" points="32,4 60,32 32,60 4,32"/>
+        <polygon class="inner" points="32,16 48,32 32,48 16,32"/>
+        <rect class="outer" x="29" y="4" width="6" height="56"/>
+        <rect class="outer" x="4" y="29" width="56" height="6"/>
+        <polygon class="inner" points="32,26 38,32 32,38 26,32"/>
+      </svg>
+      <span class="logo-text">Netlify</span>
+    </div>
+
+    <div class="card">
+
+      <div id="view-options" class="view">
+        <h1>Log in to Netlify</h1>
+
+        <button class="btn provider" data-provider="GitHub">
+          <svg class="provider-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+          <span>Log in with GitHub</span>
+        </button>
+        <button class="btn provider" data-provider="GitLab">
+          <svg class="provider-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FC6D26" d="m23.6004 9.5927-.0337-.0862L20.3.9814a.851.851 0 0 0-.3362-.405.8748.8748 0 0 0-.9997.0539.8748.8748 0 0 0-.29.4399l-2.2055 6.748H7.5375l-2.2057-6.748a.8573.8573 0 0 0-.29-.4412.8748.8748 0 0 0-.9997-.0537.8585.8585 0 0 0-.3362.4049L.4332 9.5015l-.0325.0862a6.0657 6.0657 0 0 0 2.0119 7.0105l.0113.0087.03.0213 4.976 3.7264 2.462 1.8633 1.4995 1.1321a1.0085 1.0085 0 0 0 1.2197 0l1.4995-1.1321 2.4619-1.8633 5.006-3.7489.0125-.01a6.0682 6.0682 0 0 0 2.0094-7.003z"/></svg>
+          <span>Log in with GitLab</span>
+        </button>
+        <button class="btn provider" data-provider="Bitbucket">
+          <svg class="provider-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#0052CC" d="M.778 1.213a.768.768 0 00-.768.892l3.263 19.81c.084.5.515.868 1.022.873H19.95a.772.772 0 00.77-.646l3.27-20.03a.768.768 0 00-.768-.891zM14.52 15.53H9.522L8.17 8.466h7.561z"/></svg>
+          <span>Log in with Bitbucket</span>
+        </button>
+
+        <div class="divider"><span>or</span></div>
+
+        <button class="btn outline" id="show-email">Log in with email</button>
+        <button class="btn outline" id="show-sso">Log in with SSO</button>
+
+        <p class="small-text">
+          Don't have an account? <a href="#" id="go-signup">Sign up</a>
+        </p>
+      </div>
+
+      <div id="view-email" class="view hidden">
+        <h1>Log in with email</h1>
+
+        <div id="error-box" class="error-box hidden"></div>
+
+        <form id="login-form" novalidate>
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com" autocomplete="email">
+          <p class="field-error" id="email-error"></p>
+
+          <label for="password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+            <button type="button" id="toggle-pass" class="toggle-pass">Show</button>
+          </div>
+          <p class="field-error" id="password-error"></p>
+
+          <div class="row">
+            <a href="#" id="go-forgot">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn primary" id="login-btn">Log in</button>
+        </form>
+
+        <p class="small-text">
+          New here? <a href="#" id="go-signup-2">Create an account</a>
+        </p>
+
+        <button class="back" id="back-from-email">&larr; Back to all options</button>
+      </div>
+
+      <div id="view-forgot" class="view hidden">
+        <h1>Reset your password</h1>
+        <p class="desc">Type the email you signed up with. We'll send you a link to reset it.</p>
+
+        <form id="forgot-form" novalidate>
+          <label for="forgot-email">Email</label>
+          <input type="email" id="forgot-email" placeholder="you@example.com">
+          <p class="field-error" id="forgot-error"></p>
+          <button type="submit" class="btn primary">Send reset link</button>
+        </form>
+        <p id="forgot-success" class="success-box hidden"></p>
+
+        <button class="back" id="back-from-forgot">&larr; Back to log in</button>
+      </div>
+
+      <div id="view-signup" class="view hidden">
+        <h1>Create your account</h1>
+
+        <div id="signup-error-box" class="error-box hidden"></div>
+
+        <form id="signup-form" novalidate>
+          <label for="su-name">Full name</label>
+          <input type="text" id="su-name" placeholder="Your name" autocomplete="name">
+          <p class="field-error" id="su-name-error"></p>
+
+          <label for="su-email">Email</label>
+          <input type="email" id="su-email" placeholder="you@example.com" autocomplete="email">
+          <p class="field-error" id="su-email-error"></p>
+
+          <label for="su-password">Password</label>
+          <div class="password-wrap">
+            <input type="password" id="su-password" placeholder="At least 8 characters" autocomplete="new-password">
+            <button type="button" id="toggle-su-pass" class="toggle-pass">Show</button>
+          </div>
+          <p class="field-error" id="su-password-error"></p>
+
+          <label for="su-confirm">Confirm password</label>
+          <input type="password" id="su-confirm" placeholder="Type the password again" autocomplete="new-password">
+          <p class="field-error" id="su-confirm-error"></p>
+
+          <button type="submit" class="btn primary" id="signup-btn">Sign up</button>
+        </form>
+
+        <p class="small-text">
+          Already have an account? <a href="#" id="go-login">Log in</a>
+        </p>
+      </div>
+
+      <div id="view-success" class="view hidden">
+        <div class="check">&#10003;</div>
+        <h1>You're logged in</h1>
+        <p class="desc" id="welcome-text"></p>
+        <button class="btn outline" id="logout-btn">Log out</button>
+      </div>
+
+    </div>
+
+    <p class="footer-text">
+      By logging in you agree to our <a href="#">Terms of Use</a> and <a href="#">Privacy Policy</a>.
+    </p>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
 </html>
